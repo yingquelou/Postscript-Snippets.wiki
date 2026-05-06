@@ -1,0 +1,2 @@
+---
+*PostScript VSCode Extension Documentation*

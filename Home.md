@@ -1,169 +1,53 @@
-# PostScript Extension Usage Guide
+# PostScript VSCode Extension
 
-Complete user documentation for the PostScript VSCode extension.
-
----
-
-## 📋 Table of Contents
-- [Installation](#installation)
-- [Syntax Highlighting](#syntax-highlighting)
-- [Document Outline](#document-outline)
-- [Code Snippets](#code-snippets)
-- [Debugging PostScript](#debugging-postscript)
-- [Extension Configuration](#extension-configuration)
-- [FAQ](#faq)
-- [Troubleshooting](#troubleshooting)
+A powerful Visual Studio Code extension for PostScript development with Ghostscript integration.
 
 ---
 
-## 🔧 Installation
+## 🚀 Features
 
-### Method 1: VSCode Marketplace
-1. Open VSCode
-2. Open Extensions panel (Ctrl+Shift+X)
-3. Search for `PostScript Programming Language`
-4. Click Install
+| Feature | Description |
+|---------|-------------|
+| ✨ **Syntax Highlighting** | Full PostScript syntax highlighting for `.ps` and `.eps` files |
+| 📑 **Document Outline** | Built-in language server providing structured code navigation |
+| 📝 **Code Snippets** | Over 300+ standard operator snippets for rapid development |
+| 🐞 **Debugger** | Full Ghostscript debugger integration with breakpoints and stepping |
+- ![Debug UI Preview](./images/panel.png)
+- ![Drawing Debug Preview](./images/draw.gif)
+---
 
-### Method 2: Local Installation
-1. Download `.vsix` extension package
-2. Click menu in top right of Extensions panel
-3. Select `Install from VSIX...`
-4. Select the downloaded package file
+## 📋 Quick Start
+
+1. **Install the Extension** from VSCode Marketplace
+2. **Install Ghostscript** (required for debugging)
+3. **Open a PostScript file** (`.ps` or `.eps`)
+4. **Press F5** to start debugging
+
+> **Note**: Ghostscript must be installed and available on your system PATH.
 
 ---
 
-## ✨ Syntax Highlighting
+## 📚 Documentation
 
-Automatically enabled for:
-- `.ps` - PostScript source files
-- `.eps` - Encapsulated PostScript files
-
-Features:
-- ✅ Operator keyword highlighting
-- ✅ Complete recognition for strings, numbers, comments
-- ✅ Nested syntax highlighting for dictionaries, arrays, procedures
-- ✅ Ghostscript extension operator support
+- [Usage Guide](Usage-Guide.md) - Complete user guide (English)
+- [使用指南](Usage-Guide-ZH.md) - 完整使用指南 (中文)
+- [Overview](README.md) - Project overview
+- [中文文档](README.zh-CN.md) - 项目概述 (中文)
 
 ---
 
-## 📑 Document Outline
+## 🔧 Quick Links
 
-Built-in PostScript Language Server provides structured document outline:
-
-### Supported Symbols:
-| Symbol Type | Icon | Description |
-|-------------|------|-------------|
-| Array | 📦 | PostScript array definitions |
-| Dictionary | 📘 | Dictionaries and key-value pairs |
-| Procedure | ƒ | Procedure definitions (executable arrays) |
-| String | 📝 | String literals |
-| Name | 🏷️ | Named definitions |
-| Number | 🔢 | Numeric constants |
-
-### Usage:
-1. Open PostScript file
-2. Open Outline panel on sidebar
-3. Click any symbol to jump directly to code location
-4. Outline supports fold/unfold hierarchy
+- [Installation Guide](Usage-Guide.md#installation)
+- [Debugging Tutorial](Usage-Guide.md#debugging-postscript)
+- [Keyboard Shortcuts](Usage-Guide.md#keyboard-shortcuts)
+- [FAQ](Usage-Guide.md#faq)
+- [Troubleshooting](Usage-Guide.md#troubleshooting)
 
 ---
 
-## 📝 Code Snippets
+## ❓ Need Help?
 
-Over 300+ PostScript standard operator snippets included:
-
-### Categories:
-- 🔢 Stack operations & arithmetic
-- 📚 Dictionary & array operations
-- 📜 String handling
-- 🎮 Flow control
-- 🖼️ Graphics drawing
-- 🔤 Font operations
-- ⚙️ Virtual memory management
-- 🐛 Debugging & error handling
-
-### Usage:
-1. Type operator prefix in PostScript file
-2. Press `Ctrl+Space` to trigger autocomplete
-3. Use arrows to select desired snippet
-4. Press `Tab` to insert, press `Tab` again to navigate placeholders
-
----
-
-## 🐞 Debugging PostScript
-
-Full Ghostscript debugger integration:
-
-### Prerequisites
-✅ Ghostscript installed and available on system PATH
-> Download: https://ghostscript.com/releases/gsdnld.html
-
-### Quick Debug Steps:
-1. Open `.ps` file to run
-2. Open Run and Debug panel (Ctrl+Shift+D)
-3. Click `create a launch.json file`
-4. Select `PostScript (Ghostscript) Debugger`
-5. Press F5 to start debugging
-
-### Debug Operations:
-| Operation | Shortcut | Description |
-|-----------|----------|-------------|
-| Breakpoint | F9 | Set breakpoint on code line |
-| Continue | F5 | Run until next breakpoint |
-| Step Over | F10 | Execute next statement |
-| Stop | Shift+F5 | Terminate debugging |
-
-### Debug Output
-All Ghostscript stdout/stderr output appears in the Debug Console panel.
-
----
-
-## ⚙️ Extension Configuration
-
-### Global Settings
-Open Settings (Ctrl+,) search for `postscript` to configure:
-
-| Setting | Default | Description |
-|---------|---------|-------------|
-| `postscript.interpreter.executable` | Auto-detect | Ghostscript executable path |
-
-### Ghostscript Detection Priority:
-1. `ghostscriptPath` configured in `launch.json`
-2. Executable path from VSCode global settings
-3. Automatic PATH detection:
-   - **Windows**: `gswin64c` → `gswin32c` → `gs`
-   - **macOS/Linux**: `gs`
-
----
-
-## ❓ FAQ
-
-**Q: Why doesn't the outline view show anything?**
-> Outline requires plain text PostScript. EPS files with binary data or embedded images cannot be parsed. Syntax highlighting will still work.
-
-**Q: Debug says Ghostscript not found?**
-> Verify Ghostscript is installed correctly, or manually specify full executable path in settings.
-
-**Q: Breakpoints don't stop during debugging?**
-> Ensure breakpoints are set on executable code lines. Comments and blank lines do not support breakpoints.
-
-**Q: Can I debug minified PostScript files?**
-> Standard PostScript code is supported. Heavily compressed or obfuscated code may not have correct line position mapping.
-
----
-
-## 🆘 Troubleshooting
-
-### Debug fails to start
-1. Verify Ghostscript runs correctly from command line
-2. Try manually specifying full Ghostscript path in settings
-3. Check VSCode Developer Tools console for errors
-
-### Syntax highlighting not working
-1. Verify file extension is `.ps` or `.eps`
-2. Ensure language mode in status bar is set to PostScript
-3. Try reloading VSCode window
-
----
-
-Please open an issue on GitHub if you encounter other problems.
+- Check the [FAQ](Usage-Guide.md#faq) for common questions
+- Review the [Troubleshooting](Usage-Guide.md#troubleshooting) guide
+- [Open an issue](https://github.com/yingquelou/Postscript-Snippets/issues) on GitHub

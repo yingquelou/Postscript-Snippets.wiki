@@ -1,0 +1,383 @@
+# PostScript 扩展使用指南
+
+本文档面向 PostScript VSCode 扩展的最终用户，提供完整的使用说明与操作指南。
+
+---
+
+## 📋 目录
+- [系统要求](#系统要求)
+- [安装扩展](#安装扩展)
+- [语法高亮](#语法高亮)
+- [代码大纲](#代码大纲)
+- [代码片段](#代码片段)
+- [调试运行 PostScript](#调试运行-postscript)
+- [快捷键列表](#快捷键列表)
+- [扩展配置](#扩展配置)
+- [常见问题](#常见问题)
+- [故障排除](#故障排除)
+
+---
+
+## 📦 系统要求
+
+### 软件要求
+- **Visual Studio Code**: 版本 1.70.3 或更高
+- **Ghostscript**: 调试功能必需
+  - **Windows**: `gswin64c.exe` 或 `gswin32c.exe`
+  - **macOS/Linux**: `gs`
+
+### 支持的文件类型
+- `.ps` - PostScript 源文件
+- `.eps` - Encapsulated PostScript 文件
+
+---
+
+## 🔧 安装扩展
+
+### VSCode 市场安装（推荐）
+1. 打开 Visual Studio Code
+2. 打开扩展面板（**Ctrl+Shift+X** / **Cmd+Shift+X**）
+3. 搜索 `PostScript Programming Language`
+4. 点击 **安装**
+5. 提示时重新加载 VSCode
+
+### 安装 Ghostscript
+
+#### Windows
+1. 从 [ghostscript.com](https://ghostscript.com/releases/gsdnld.html) 下载 Ghostscript
+2. 运行安装程序
+3. 安装时选择 "Add Ghostscript to the system PATH"
+4. 重启 VSCode
+
+#### macOS
+```bash
+# 使用 Homebrew（推荐）
+brew install ghostscript
+```
+
+#### Linux (Ubuntu/Debian)
+```bash
+sudo apt-get install ghostscript
+```
+
+#### Linux (Fedora/RHEL)
+```bash
+sudo dnf install ghostscript
+```
+
+---
+
+## ✨ 语法高亮
+
+### 功能特性
+- ✅ **运算符关键字高亮**: 所有 PostScript 运算符都有高亮显示
+- ✅ **字符串和数字识别**: 字符串(三种形式)和数字
+- ✅ **注释支持**: 以 `%` 开头的注释正确高亮
+- ✅ **嵌套语法**: 字典 `{ }`、数组 `[ ]` 和过程都有高亮
+- ✅ **Ghostscript 扩展**: 支持额外的 Ghostscript 运算符
+
+### 自动激活
+打开 `.ps` 或 `.eps` 文件时自动启用语法高亮。手动设置语言模式：
+1. 点击右下角的语言指示器
+2. 从列表中选择 **PostScript**
+
+---
+
+## 📑 代码大纲（文档符号）
+
+### 概述
+扩展提供结构化的文档大纲视图，帮助您快速导航复杂的 `PostScript` 文件。
+
+### 支持的符号类型
+| 符号类型 | 图标 | 说明 | 示例 |
+|---------|------|------|------|
+| 数组 | 📦 | PostScript 数组定义 | `[ 1 2 3 ]` |
+| 字典 | 📘 | 字典与键值对 | `{ /key value }` |
+| 过程 | ƒ | 过程定义 | `{ ... } bind def` |
+| 字符串 | 📝 | 字符串常量 | `(Hello World)` |
+| 名称 | 🏷️ | 命名定义 | `/myVar` |
+| 数字 | 🔢 | 数值常量 | `42`, `3.14` |
+
+...
+
+### 使用方法
+1. 打开 `PostScript` 文件
+2. 打开侧边栏的 **大纲** 面板（**Ctrl+Shift+O** / **Cmd+Shift+O**）
+3. 点击任意符号直接跳转到其位置
+4. 使用折叠/展开箭头导航层级结构
+
+### 导航快捷键
+- **Ctrl+Shift+O**: 打开大纲面板
+- **输入搜索**: 过滤符号
+- **Enter**: 跳转到选中的符号
+
+---
+
+## 📝 代码片段
+
+### 概述
+包含超过 300+ PostScript 标准运算符代码片段，提升您的工作效率。
+
+### 代码片段分类
+| 分类 | 说明 | 示例 |
+|------|------|------|
+| 🔢 堆栈操作 | 堆栈操作和算术运算 | `dup`, `exch`, `add`, `mul`,... |
+| 📚 字典操作 | 字典和数组操作 | `dict`, `begin`, `end`, `put`,... |
+| 📜 字符串处理 | 字符串操作 | `length`, `getinterval`, `search`,... |
+| 🎮 流程控制 | 控制结构 | `if`, `ifelse`, `for`, `loop`,... |
+| 🖼️ 图形绘制 | 绘图和成像 | `moveto`, `lineto`, `stroke`, `fill` ,...|
+| 🔤 字体操作 | 字体操作 | `findfont`, `scalefont`, `setfont`,... |
+| ⚙️ 内存管理 | 虚拟内存管理 | `save`, `restore`,... |
+| 🐛 调试处理 | 错误处理和调试 | `stop`, `quit`, `error`,...|
+
+### 使用步骤
+1. 在 `PostScript` 文件中输入运算符前缀
+2. 按 **Ctrl+Space** 触发自动补全
+3. 使用箭头键选择所需的代码片段
+4. 按 **Tab** 插入代码片段
+5. 再次按 **Tab** 在占位符之间导航
+
+### 示例
+```ps
+% 输入 "for" 然后按 Ctrl+Space
+for  % 展开为:
+     % { for } for
+```
+
+---
+
+## 🐞 调试运行 PostScript
+
+### 前置要求
+✅ **必须安装 Ghostscript** 并且在系统 PATH 中可用。
+
+> 下载 Ghostscript: [https://ghostscript.com/releases/gsdnld.html](https://ghostscript.com/releases/gsdnld.html)
+
+### 快速调试设置
+1. 打开要调试的 `.ps` 文件
+2. 打开 **运行和调试** 面板（**Ctrl+Shift+D** / **Cmd+Shift+D**）
+3. 点击 **创建 launch.json 文件**
+4. 从下拉菜单中选择 **PostScript (Ghostscript) Debugger**
+5. 按 **F5** 开始调试
+
+### 启动配置
+`launch.json` 文件支持以下选项：
+
+| 选项 | 类型 | 默认值 | 说明 |
+|------|------|---------|------|
+| `program` | string | `${file}` | 要运行的 PostScript 文件 |
+| `ghostscriptPath` | string | 自动检测 | Ghostscript 可执行文件路径 |
+| `cwd` | string | `${workspaceFolder}` | 工作目录 |
+| `stopOnEntry` | boolean | false | 是否在入口点停止 |
+| `args` | array | [] | 传递给 `GhostScript` 解释器的额外参数 |
+
+注意:部分`GhostScript`解释器命令行参数会干扰扩展调试器的工作,请在需要调试时不要在`args`配置它们。例如:`-dDATCH`.
+
+### 调试操作
+| 操作 | 快捷键 | 说明 |
+|------|--------|------|
+| **设置断点** | F9 | 在当前行切换断点 |
+| **继续** | F5 | 运行到下一个断点 |
+| **单步跳过** | F10 | 执行下一条语句 |
+| **停止调试** | Shift+F5 | 终止调试器 |
+| **重启** | Ctrl+Shift+F5 | 重启调试会话 |
+
+### 运行与调试面板
+
+- 变量面板
+
+  仅包含三个主要的`PostScript`栈：操作数栈、执行栈、字典栈
+
+- 监视面板
+
+  其它`PostScript`标准栈或变量可以添加在监视面板以预览其内容.
+  例如：`statusdict`,`errordict`,`$error`,...
+
+- 其它
+
+### 调试输出
+所有 `GhostScript` 的 stdout/stderr 输出显示在 **调试控制台** 面板中。您可以查看：
+- 程序输出
+- 错误消息
+- 堆栈跟踪信息
+
+注意：调试控制台交互输入的`PostScript`代码时的行为与监视面板一致,即仅预览变量
+
+### 调试错误捕获
+
+如果`PostScript`代码有错误,调试器将抛出错误,并指示发生错误的`PostScript token`及相关错误信息。注意如果错误发生在一个`PostScript`过程内部,将仅指示发生该错误的最外层`PostScript`过程。
+
+### 调试拓展
+
+- 当你的解释器参数指定了`GhostScript`的输出设备,通过扩展的调试功能你可以观察`PostScript`代码渲染过程中每一步的视图变化,诊断渲染结果不符合预期的原因。
+- ...
+
+---
+
+## ⌨️ 快捷键列表
+
+### 通用快捷键
+| 操作 | Windows/Linux | macOS |
+|------|--------------|-------|
+| 打开扩展面板 | Ctrl+Shift+X | Cmd+Shift+X |
+| 打开命令面板 | Ctrl+Shift+P | Cmd+Shift+P |
+| 打开设置 | Ctrl+, | Cmd+, |
+
+### 导航快捷键
+| 操作 | Windows/Linux | macOS |
+|------|--------------|-------|
+| 打开大纲 | Ctrl+Shift+O | Cmd+Shift+O |
+| 跳转到符号 | Ctrl+T | Cmd+T |
+
+### 调试快捷键
+| 操作 | Windows/Linux | macOS |
+|------|--------------|-------|
+| 开始/继续调试 | F5 | F5 |
+| 设置断点 | F9 | F9 |
+| 单步跳过 | F10 | F10 |
+| 停止调试 | Shift+F5 | Shift+F5 |
+| 重启 | Ctrl+Shift+F5 | Cmd+Shift+F5 |
+
+### 编辑器快捷键
+| 操作 | Windows/Linux | macOS |
+|------|--------------|-------|
+| 触发自动补全 | Ctrl+Space | Ctrl+Space |
+| 格式化文档 | Shift+Alt+F | Shift+Option+F |
+
+---
+
+## ⚙️ 扩展配置
+
+### 全局设置
+打开设置（**Ctrl+,** / **Cmd+,**）并搜索 `postscript` 来配置扩展。
+
+| 设置项 | 类型 | 默认值 | 说明 |
+|--------|------|---------|------|
+| `postscript.interpreter.executable` | string | 自动检测 | Ghostscript 可执行文件路径 |
+
+### Ghostscript 检测优先级
+扩展按以下顺序搜索 Ghostscript：
+1. `launch.json` 中配置的 `ghostscriptPath`
+2. VSCode 全局设置中的可执行路径
+3. 自动 PATH 检测：
+   - **Windows**: `gswin64c` → `gswin32c` → `gs`
+   - **macOS/Linux**: `gs`
+
+### 手动配置示例
+```json
+// .vscode/settings.json
+{
+  "postscript.interpreter.executable": "/usr/local/bin/gs"
+}
+```
+
+### 启动配置示例
+```json
+// .vscode/launch.json
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "postscript",
+      "request": "launch",
+      "name": "Launch PostScript",
+      "program": "${file}",
+      "cwd": "${workspaceFolder}",
+      "ghostscriptPath": "/usr/local/bin/gs",
+      "stopOnEntry": false,
+      "args": ["-dSAFER", "-dBATCH"]
+    }
+  ]
+}
+```
+
+---
+
+## ❓ 常见问题
+
+### Q: 为什么大纲视图不显示内容？
+> 大纲视图需要纯文本格式的 PostScript 文件。包含二进制数据或嵌入图像的 EPS 文件无法解析。语法高亮仍可正常工作。
+
+### Q: 调试时提示找不到 Ghostscript？
+> 通过在终端运行 `gs --version` 确认 Ghostscript 是否已正确安装。如果正常工作，尝试重启 VSCode。如果不行，在设置中手动指定完整的可执行文件路径。
+
+### Q: 设置断点后调试不停下来？
+> 请确保断点设置在可执行代码行。注释（以 `%` 开头的行）、空行以及`PostScript`过程内部即便设置了断点也不会起效。
+
+### Q: 可以调试压缩的 PostScript 文件吗？
+> 支持标准 PostScript 代码。经过极度压缩或混淆的代码可能无法正确识别行位置，导致调试困难。
+
+### Q: 如何为 `.eps` 文件启用语法高亮？
+> 扩展会自动识别 `.eps` 文件。如果高亮不工作，点击右下角的语言指示器并选择 **PostScript**。
+
+### Q: 如何使用代码片段？
+> 输入运算符名称（或前缀）并按 **Ctrl+Space** 查看可用的代码片段。使用箭头键选择并按 **Tab** 插入。
+
+### Q: 可以添加自定义代码片段吗？
+> 是的！在 `.vscode` 文件夹中创建 `.code-snippets` 文件或使用 VSCode 的用户代码片段功能。
+
+### Q: 扩展支持远程开发吗？
+> 是的，扩展支持 VSCode 远程开发。确保在远程机器上安装了 Ghostscript。
+
+---
+
+## 🆘 故障排除
+
+### 调试启动失败
+
+**症状**: 调试器无法启动，显示错误消息。
+
+**解决方案**:
+1. **验证 Ghostscript 安装**: 在终端运行 `gs --version` 确认 Ghostscript 是否已安装。
+2. **检查 PATH 配置**: 确保 Ghostscript 在系统 PATH 中，或在设置中手动指定路径。
+3. **重启 VSCode**: 有时 VSCode 需要重启才能识别新的 PATH 条目。
+4. **检查开发人员工具**: 打开 **帮助 > 切换开发人员工具** 并检查控制台中的错误消息。
+5. **验证文件扩展名**: 确保文件有 `.ps` 扩展名且不是二进制文件。
+
+### 语法高亮不工作
+
+**症状**: 代码显示为纯文本，没有颜色。
+
+**解决方案**:
+1. **检查文件扩展名**: 确保文件以 `.ps` 或 `.eps` 结尾。
+2. **验证语言模式**: 点击右下角的语言指示器并选择 **PostScript**。
+3. **重新加载窗口**: 按 **Ctrl+Shift+P** 并选择 **重新加载窗口**。
+4. **检查冲突**: 禁用可能冲突的其他 PostScript 扩展。
+
+### 大纲视图为空
+
+**症状**: 大纲面板显示 "未找到符号"。
+
+**解决方案**:
+1. **检查文件类型**: 文件必须是纯文本 PostScript（不是二进制 EPS）。
+2. **验证文件内容**: 确保文件包含有效的 PostScript 代码。
+3. **重启语言服务器**: 按 **Ctrl+Shift+P**，选择 **PostScript: Restart Language Server**。
+
+### 代码片段不显示
+
+**症状**: 自动补全不显示 PostScript 代码片段。
+
+**解决方案**:
+1. **检查语言模式**: 确保文件设置为 PostScript 语言模式。
+2. **触发自动补全**: 按 **Ctrl+Space** 手动触发自动补全。
+3. **检查代码片段设置**: 转到 **设置 > 文本编辑器 > 建议** 并确保启用了代码片段。
+
+### 调试时 Ghostscript 报错
+
+**症状**: 执行过程中 Ghostscript 报告错误。
+
+**解决方案**:
+1. **检查 PostScript 语法**: 验证代码是否有语法错误。
+2. **直接使用 Ghostscript 测试**: 在终端运行 `gs yourfile.ps` 查看详细的错误消息。
+3. **使用 Ghostscript 标志**: 在启动配置的 `args` 数组中添加 `-dSAFER` 或其他标志。
+
+---
+
+## 📚 相关资源
+
+- **Ghostscript 文档**: [https://www.ghostscript.com/doc/current/](https://www.ghostscript.com/doc/current/)
+- **VSCode 调试指南**: [https://code.visualstudio.com/docs/editor/debugging](https://code.visualstudio.com/docs/editor/debugging)
+
+---
+
+🔗 English Documentation: [Usage-Guide.md](Usage-Guide.md)
