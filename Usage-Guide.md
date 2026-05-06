@@ -283,7 +283,7 @@ The extension searches for Ghostscript in the following order:
       "cwd": "${workspaceFolder}",
       "ghostscriptPath": "/usr/local/bin/gs",
       "stopOnEntry": false,
-      "args": ["-dSAFER", "-dBATCH"]
+      "args": ["-dSAFER"]
     }
   ]
 }

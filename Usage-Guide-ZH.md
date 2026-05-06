@@ -285,7 +285,7 @@ for  % 展开为:
       "cwd": "${workspaceFolder}",
       "ghostscriptPath": "/usr/local/bin/gs",
       "stopOnEntry": false,
-      "args": ["-dSAFER", "-dBATCH"]
+      "args": ["-dSAFER"]
     }
   ]
 }
