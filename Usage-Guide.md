@@ -378,4 +378,4 @@ The extension searches for Ghostscript in the following order:
 
 ---
 
-🔗 Chinese Documentation: [Usage-Guide-ZH.md](./Usage-Guide-ZH.md)
+🔗 Chinese Documentation: [Usage-Guide-ZH](Usage-Guide-ZH)

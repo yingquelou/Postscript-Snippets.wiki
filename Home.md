@@ -29,25 +29,25 @@ A powerful Visual Studio Code extension for PostScript development with Ghostscr
 
 ## 📚 Documentation
 
-- [Usage Guide](./Usage-Guide.md) - Complete user guide (English)
-- [使用指南](./Usage-Guide-ZH.md) - 完整使用指南 (中文)
-- [Overview](./README.md) - Project overview
-- [中文文档](./README.zh-CN.md) - 项目概述 (中文)
+- [Usage Guide](Usage-Guide) - Complete user guide (English)
+- [使用指南](Usage-Guide-ZH) - 完整使用指南 (中文)
+- [Overview](README) - Project overview
+- [中文文档](README.zh-CN) - 项目概述 (中文)
 
 ---
 
 ## 🔧 Quick Links
 
-- [Installation Guide](./Usage-Guide.md#installation)
-- [Debugging Tutorial](./Usage-Guide.md#debugging-postscript)
-- [Keyboard Shortcuts](./Usage-Guide.md#keyboard-shortcuts)
-- [FAQ](./Usage-Guide.md#faq)
-- [Troubleshooting](./Usage-Guide.md#troubleshooting)
+- [Installation Guide](Usage-Guide#installation)
+- [Debugging Tutorial](Usage-Guide#debugging-postscript)
+- [Keyboard Shortcuts](Usage-Guide#keyboard-shortcuts)
+- [FAQ](Usage-Guide#faq)
+- [Troubleshooting](Usage-Guide#troubleshooting)
 
 ---
 
 ## ❓ Need Help?
 
-- Check the [FAQ](Usage-Guide.md#faq) for common questions
-- Review the [Troubleshooting](Usage-Guide.md#troubleshooting) guide
+- Check the [FAQ](Usage-Guide#faq) for common questions
+- Review the [Troubleshooting](Usage-Guide#troubleshooting) guide
 - [Open an issue](https://github.com/yingquelou/Postscript-Snippets/issues) on GitHub

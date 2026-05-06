@@ -1,20 +1,20 @@
 **Getting Started**
-- [Home](./Home.md)
-- [Overview](./README.md)
+- [Home](Home)
+- [Overview](README)
 
 **Documentation**
-- [Usage Guide](./Usage-Guide.md)
-- [使用指南](./Usage-Guide-ZH.md)
-- [中文文档](./README.zh-CN.md)
+- [Usage Guide](Usage-Guide)
+- [使用指南](Usage-Guide-ZH)
+- [中文文档](README.zh-CN)
 
 **Features**
-- [Syntax Highlighting](./Usage-Guide.md#syntax-highlighting)
-- [Document Outline](./Usage-Guide.md#document-outline)
-- [Code Snippets](./Usage-Guide.md#code-snippets)
-- [Debugging](./Usage-Guide.md#debugging-postscript)
+- [Syntax Highlighting](Usage-Guide#syntax-highlighting)
+- [Document Outline](Usage-Guide#document-outline)
+- [Code Snippets](Usage-Guide#code-snippets)
+- [Debugging](Usage-Guide#debugging-postscript)
 
 **Reference**
-- [Keyboard Shortcuts](./Usage-Guide.md#keyboard-shortcuts)
-- [Configuration](./Usage-Guide.md#extension-configuration)
-- [FAQ](./Usage-Guide.md#faq)
-- [Troubleshooting](./Usage-Guide.md#troubleshooting)
+- [Keyboard Shortcuts](Usage-Guide#keyboard-shortcuts)
+- [Configuration](Usage-Guide#extension-configuration)
+- [FAQ](Usage-Guide#faq)
+- [Troubleshooting](Usage-Guide#troubleshooting)

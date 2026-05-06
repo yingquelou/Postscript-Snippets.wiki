@@ -24,8 +24,8 @@
 
 ## 📚 详细文档
 
-- [使用指南](./Usage-Guide-ZH.md) - 完整使用文档
-- [English Documentation](./README.md)
+- [使用指南](Usage-Guide-ZH) - 完整使用文档
+- [English Documentation](README)
 
 ---
 
