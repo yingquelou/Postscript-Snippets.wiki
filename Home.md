@@ -29,20 +29,20 @@ A powerful Visual Studio Code extension for PostScript development with Ghostscr
 
 ## 📚 Documentation
 
-- [Usage Guide](Usage-Guide.md) - Complete user guide (English)
-- [使用指南](Usage-Guide-ZH.md) - 完整使用指南 (中文)
-- [Overview](README.md) - Project overview
-- [中文文档](README.zh-CN.md) - 项目概述 (中文)
+- [Usage Guide](./Usage-Guide.md) - Complete user guide (English)
+- [使用指南](./Usage-Guide-ZH.md) - 完整使用指南 (中文)
+- [Overview](./README.md) - Project overview
+- [中文文档](./README.zh-CN.md) - 项目概述 (中文)
 
 ---
 
 ## 🔧 Quick Links
 
-- [Installation Guide](Usage-Guide.md#installation)
-- [Debugging Tutorial](Usage-Guide.md#debugging-postscript)
-- [Keyboard Shortcuts](Usage-Guide.md#keyboard-shortcuts)
-- [FAQ](Usage-Guide.md#faq)
-- [Troubleshooting](Usage-Guide.md#troubleshooting)
+- [Installation Guide](./Usage-Guide.md#installation)
+- [Debugging Tutorial](./Usage-Guide.md#debugging-postscript)
+- [Keyboard Shortcuts](./Usage-Guide.md#keyboard-shortcuts)
+- [FAQ](./Usage-Guide.md#faq)
+- [Troubleshooting](./Usage-Guide.md#troubleshooting)
 
 ---
 

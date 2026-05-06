@@ -24,8 +24,8 @@ A Visual Studio Code extension for **PostScript** (Ghostscript): syntax highligh
 
 ## 📚 Documentation
 
-- [Usage Guide](Usage-Guide.md) - Complete documentation
-- [中文文档](README.zh-CN.md)
+- [Usage Guide](./Usage-Guide.md) - Complete documentation
+- [中文文档](./README.zh-CN.md)
 
 ---
 
