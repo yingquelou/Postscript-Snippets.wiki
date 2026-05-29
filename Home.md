@@ -12,6 +12,10 @@ A powerful Visual Studio Code extension for PostScript development with Ghostscr
 | 📑 **Document Outline** | Built-in language server providing structured code navigation |
 | 📝 **Code Snippets** | Over 300+ standard operator snippets for rapid development |
 | 🐞 **Debugger** | Full Ghostscript debugger integration with breakpoints and stepping |
+| 🔧 **PostScript Compilation** | Compile PostScript files directly from the editor with a toolbar button |
+| 📁 **Project Configuration** | Define build settings, dependencies, and custom paths via `postscript.config.json` |
+| 🧠 **Intelligent Completion** | Enhanced code completion with smart sorting and subsequence matching |
+| 🔍 **Enhanced Detection** | Improved Ghostscript auto-detection with validation and fallback strategies |
 - ![Debug UI Preview](./images/panel.png)
 - ![Drawing Debug Preview](./images/draw.gif)
 ---

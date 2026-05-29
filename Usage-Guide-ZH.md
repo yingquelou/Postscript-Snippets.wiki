@@ -10,6 +10,8 @@
 - [语法高亮](#语法高亮)
 - [代码大纲](#代码大纲)
 - [代码片段](#代码片段)
+- [PostScript 编译](#postscript-编译)
+- [项目配置](#项目配置)
 - [调试运行 PostScript](#调试运行-postscript)
 - [快捷键列表](#快捷键列表)
 - [扩展配置](#扩展配置)
@@ -142,6 +144,96 @@ sudo dnf install ghostscript
 % 输入 "for" 然后按 Ctrl+Space
 for  % 展开为:
      % { for } for
+```
+
+---
+
+## 🔧 PostScript 编译
+
+### 概述
+扩展提供了一种在编辑器中直接编译 PostScript 文件的便捷方式，无需使用终端。
+
+### 快速编译
+1. **打开 PostScript 文件** (`.ps` 或 `.eps`)
+2. **点击编辑器标题栏的编译按钮** (🎯 运行图标)
+3. 编译将在专用的 "PostScript Compiler" 终端中执行
+4. 在终端面板中查看编译输出
+
+### 通过命令面板编译
+1. 按 **Ctrl+Shift+P** 打开命令面板
+2. 输入 "Compile PostScript"
+3. 选择 "PostScript: Compile PostScript"
+
+### 工作原理
+- 使用您配置的或自动检测到的 Ghostscript 可执行文件
+- 如果不存在，会自动添加 `-dBATCH`（用于非交互模式）
+- 通过项目配置支持额外的参数
+- 默认从工作区根目录运行
+
+---
+
+## 📁 项目配置
+
+### 概述
+在项目根目录创建 `postscript.config.json` 文件，以定义自定义构建设置、依赖项和每个文件的配置。
+
+### 配置文件结构
+```json
+{
+  "dependencies": [
+    {
+      "file": "main.ps",
+      "inputs": ["lib1.ps", "lib2.ps"],
+      "buildArgs": ["-dSAFER", "-dNOPAUSE"],
+      "executable": "/path/to/gs",
+      "workingDirectory": "./build"
+    }
+  ],
+  "workspaceDependencies": [
+    "shared-utils.ps",
+    "constants.ps"
+  ],
+  "globalDependencies": [
+    "/usr/local/share/ps/standard-lib.ps"
+  ]
+}
+```
+
+### 配置选项
+
+| 选项 | 类型 | 说明 |
+|------|------|------|
+| `dependencies` | 数组 | 每个文件的编译配置 |
+| `workspaceDependencies` | 数组 | 此工作区所有编译包含的文件 |
+| `globalDependencies` | 数组 | 所有编译包含的系统级文件 |
+
+### 每个文件的依赖配置
+`dependencies` 中的每个条目可以有：
+- `file`：目标 PostScript 文件模式或精确路径
+- `inputs`：在主文件之前包含的额外 PostScript 文件
+- `buildArgs`：此文件的自定义 Ghostscript 参数
+- `executable`：覆盖此文件的 Ghostscript 可执行文件路径
+- `workingDirectory`：编译的自定义工作目录
+
+### JSON Schema 验证
+扩展为 `postscript.config.json` 文件提供了 JSON schema 验证，内置了自动补全和验证功能。
+
+### 配置监视器
+扩展会自动检测 `postscript.config.json` 的更改并重新加载配置。应用更改时会显示信息提示。
+
+### 配置示例
+```json
+{
+  "dependencies": [
+    {
+      "file": "main.ps",
+      "inputs": ["header.ps", "definitions.ps"],
+      "buildArgs": ["-sDEVICE=pdfwrite", "-ooutput.pdf"],
+      "workingDirectory": "./output"
+    }
+  ],
+  "workspaceDependencies": ["common.ps"]
+}
 ```
 
 ---
@@ -318,6 +410,21 @@ for  % 展开为:
 
 ### Q: 扩展支持远程开发吗？
 > 是的，扩展支持 VSCode 远程开发。确保在远程机器上安装了 Ghostscript。
+
+### Q: 如何使用编译功能？
+> 打开 PostScript 文件后，点击编辑器标题栏的运行图标，或使用命令面板中的"Compile PostScript"命令。
+
+### Q: 什么是 postscript.config.json？
+> 这是项目配置文件，用于定义项目级别的构建设置、依赖项和每个文件的自定义配置。
+
+### Q: 如何自定义编译参数？
+> 在 `postscript.config.json` 中，通过 `buildArgs` 数组添加 Ghostscript 命令行参数。
+
+### Q: 编译功能使用哪个 Ghostscript？
+> 与调试功能使用相同的检测机制：先检查配置中的路径，再自动检测系统 PATH 中的 Ghostscript。
+
+### Q: 可以为不同的文件配置不同的构建设置吗？
+> 可以！在 `dependencies` 数组中为每个文件模式或确切文件路径配置自定义设置。
 
 ---
 

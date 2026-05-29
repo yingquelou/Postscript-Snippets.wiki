@@ -10,6 +10,8 @@ Complete user documentation for the PostScript VSCode extension.
 - [Syntax Highlighting](#syntax-highlighting)
 - [Document Outline](#document-outline)
 - [Code Snippets](#code-snippets)
+- [PostScript Compilation](#postscript-compilation)
+- [Project Configuration](#project-configuration)
 - [Debugging PostScript](#debugging-postscript)
 - [Keyboard Shortcuts](#keyboard-shortcuts)
 - [Extension Configuration](#extension-configuration)
@@ -140,6 +142,96 @@ Over 300+ PostScript standard operator snippets are included to boost your produ
 % Type "for" then press Ctrl+Space
 for  % Expands to:
      % { for } for
+```
+
+---
+
+## 🔧 PostScript Compilation
+
+### Overview
+The extension provides a convenient way to compile PostScript files directly from the editor without needing to use the terminal.
+
+### Quick Compilation
+1. **Open a PostScript file** (`.ps` or `.eps`)
+2. **Click the compile button** in the editor title bar (🎯 Run icon)
+3. The compilation will execute in a dedicated "PostScript Compiler" terminal
+4. View compilation output in the terminal panel
+
+### Compile via Command Palette
+1. Press **Ctrl+Shift+P** to open the Command Palette
+2. Type "Compile PostScript"
+3. Select "PostScript: Compile PostScript"
+
+### How It Works
+- Uses your configured or automatically detected Ghostscript executable
+- Automatically adds `-dBATCH` if not present (for non-interactive mode)
+- Supports additional arguments via project configuration
+- Runs from your workspace root by default
+
+---
+
+## 📁 Project Configuration
+
+### Overview
+Create a `postscript.config.json` file in your project root to define custom build settings, dependencies, and per-file configurations.
+
+### Configuration File Structure
+```json
+{
+  "dependencies": [
+    {
+      "file": "main.ps",
+      "inputs": ["lib1.ps", "lib2.ps"],
+      "buildArgs": ["-dSAFER", "-dNOPAUSE"],
+      "executable": "/path/to/gs",
+      "workingDirectory": "./build"
+    }
+  ],
+  "workspaceDependencies": [
+    "shared-utils.ps",
+    "constants.ps"
+  ],
+  "globalDependencies": [
+    "/usr/local/share/ps/standard-lib.ps"
+  ]
+}
+```
+
+### Configuration Options
+
+| Option | Type | Description |
+|--------|------|-------------|
+| `dependencies` | Array | Per-file compilation configuration |
+| `workspaceDependencies` | Array | Files included for all compilations in this workspace |
+| `globalDependencies` | Array | System-wide files included in all compilations |
+
+### Per-File Dependency Configuration
+Each entry in `dependencies` can have:
+- `file`: The target PostScript file pattern or exact path
+- `inputs`: Additional PostScript files to include before the main file
+- `buildArgs`: Custom Ghostscript arguments for this file
+- `executable`: Override Ghostscript executable path for this file
+- `workingDirectory`: Custom working directory for compilation
+
+### JSON Schema Validation
+The extension provides JSON schema validation for `postscript.config.json` files, with autocompletion and validation built-in.
+
+### Configuration Watcher
+The extension automatically detects changes to `postscript.config.json` and reloads the configuration. You'll see an information message when changes are applied.
+
+### Example Configuration
+```json
+{
+  "dependencies": [
+    {
+      "file": "main.ps",
+      "inputs": ["header.ps", "definitions.ps"],
+      "buildArgs": ["-sDEVICE=pdfwrite", "-ooutput.pdf"],
+      "workingDirectory": "./output"
+    }
+  ],
+  "workspaceDependencies": ["common.ps"]
+}
 ```
 
 ---
@@ -316,6 +408,21 @@ The extension searches for Ghostscript in the following order:
 
 ### Q: Does the extension support remote development?
 > Yes, the extension works with VSCode Remote Development. Ensure Ghostscript is installed on the remote machine.
+
+### Q: How do I use the compilation feature?
+> After opening a PostScript file, click the run icon in the editor title bar, or use the "Compile PostScript" command from the command palette.
+
+### Q: What is postscript.config.json?
+> This is the project configuration file for defining project-level build settings, dependencies, and per-file custom configurations.
+
+### Q: How do I customize compilation arguments?
+> Add Ghostscript command-line arguments via the `buildArgs` array in your `postscript.config.json`.
+
+### Q: Which Ghostscript is used for compilation?
+> Same detection mechanism as debugging: checks configured path first, then auto-detects from system PATH.
+
+### Q: Can I configure different build settings for different files?
+> Yes! Configure custom settings per file pattern or exact file path in the `dependencies` array.
 
 ---
 

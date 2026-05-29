@@ -10,6 +10,10 @@ A Visual Studio Code extension for **PostScript** (Ghostscript): syntax highligh
 - **Document Outline** — Built-in language server providing code navigation
 - **Code Snippets** — Over 300+ standard operator snippets
 - **Debugger** — Full Ghostscript debugger integration
+- **PostScript Compilation** — Compile PostScript files directly from the editor
+- **Project Configuration** — Define build settings via `postscript.config.json`
+- **Intelligent Completion** — Enhanced code completion with smart sorting
+- **Enhanced Detection** — Improved Ghostscript auto-detection with validation
 
 ---
 
