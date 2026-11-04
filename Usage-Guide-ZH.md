@@ -4,7 +4,7 @@
 
 ---
 
-## 📋 目录
+## 目录
 - [系统要求](#系统要求)
 - [安装扩展](#安装扩展)
 - [语法高亮](#语法高亮)
@@ -20,7 +20,7 @@
 
 ---
 
-## 📦 系统要求
+## 系统要求
 
 ### 软件要求
 - **Visual Studio Code**: 版本 1.70.3 或更高
@@ -34,7 +34,7 @@
 
 ---
 
-## 🔧 安装扩展
+## 安装扩展
 
 ### VS Code 市场安装（推荐）
 1. 打开 Visual Studio Code
@@ -87,7 +87,7 @@ sudo dnf install ghostscript
 
 ---
 
-## ✨ 语法高亮
+## 语法高亮
 
 ### 功能特性
 - ✅ **运算符关键字高亮**: 所有 PostScript 运算符都有高亮显示
@@ -103,7 +103,7 @@ sudo dnf install ghostscript
 
 ---
 
-## 📑 代码大纲（文档符号）
+## 代码大纲（文档符号）
 
 ### 概述
 扩展提供结构化的文档大纲视图，帮助您快速导航复杂的 `PostScript` 文件。
@@ -131,7 +131,7 @@ sudo dnf install ghostscript
 
 ---
 
-## 📝 代码片段
+## 代码片段
 
 ### 概述
 包含 460+ 个 PostScript 代码片段，由运算符表生成并归入 23 个运算符类别，另有错误处理与自定义条目。
@@ -166,7 +166,7 @@ for  % 展开为:
 
 ---
 
-## 🔧 PostScript 编译
+## PostScript 编译
 
 ### 概述
 扩展提供了一种在编辑器中直接编译 PostScript 文件的便捷方式，无需使用终端。
@@ -202,7 +202,7 @@ Ghostscript 接收操作数的顺序是固定的，最后一个文件始终是�
 
 ---
 
-## 📁 项目配置
+## 项目配置
 
 ### 概述
 在项目根目录创建 `postscript.config.json` 文件，以定义自定义构建设置、依赖项和每个文件的配置。
@@ -268,7 +268,7 @@ Ghostscript 接收操作数的顺序是固定的，最后一个文件始终是�
 
 ---
 
-## 🐞 调试运行 PostScript
+## 调试运行 PostScript
 
 ### 前置要求
 ✅ **必须安装 Ghostscript** 并且在系统 PATH 中可用。
@@ -336,7 +336,7 @@ Ghostscript 接收操作数的顺序是固定的，最后一个文件始终是�
 
 ---
 
-## ⌨️ 快捷键列表
+## 快捷键列表
 
 ### 通用快捷键
 | 操作 | Windows/Linux | macOS |
@@ -370,7 +370,7 @@ Ghostscript 接收操作数的顺序是固定的，最后一个文件始终是�
 
 ---
 
-## ⚙️ 扩展配置
+## 扩展配置
 
 ### 全局设置
 打开设置（**Ctrl+,** / **Cmd+,**）并搜索 `postscript` 来配置扩展。
@@ -417,7 +417,7 @@ Ghostscript 接收操作数的顺序是固定的，最后一个文件始终是�
 
 ---
 
-## ❓ 常见问题
+## 常见问题
 
 ### Q: 为什么大纲视图不显示内容？
 > 大纲视图需要纯文本格式的 PostScript 文件。包含二进制数据或嵌入图像的 EPS 文件无法解析。语法高亮仍可正常工作。
@@ -468,7 +468,7 @@ Ghostscript 接收操作数的顺序是固定的，最后一个文件始终是�
 
 ---
 
-## 🆘 故障排除
+## 故障排除
 
 ### 调试启动失败
 
@@ -520,7 +520,7 @@ Ghostscript 接收操作数的顺序是固定的，最后一个文件始终是�
 
 ---
 
-## 📚 相关资源
+## 相关资源
 
 - **Ghostscript 文档**: [https://www.ghostscript.com/doc/current/](https://www.ghostscript.com/doc/current/)
 - **VSCode 调试指南**: [https://code.visualstudio.com/docs/editor/debugging](https://code.visualstudio.com/docs/editor/debugging)

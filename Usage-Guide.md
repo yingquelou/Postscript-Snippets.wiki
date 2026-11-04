@@ -4,7 +4,7 @@ Complete user documentation for the PostScript VSCode extension.
 
 ---
 
-## 📋 Table of Contents
+## Table of Contents
 - [System Requirements](#system-requirements)
 - [Installation](#installation)
 - [Syntax Highlighting](#syntax-highlighting)
@@ -20,7 +20,7 @@ Complete user documentation for the PostScript VSCode extension.
 
 ---
 
-## 📦 System Requirements
+## System Requirements
 
 ### Software Requirements
 - **Visual Studio Code**: Version 1.70.3 or later
@@ -34,7 +34,7 @@ Complete user documentation for the PostScript VSCode extension.
 
 ---
 
-## 🔧 Installation
+## Installation
 
 ### VS Code Marketplace (Recommended)
 1. Open Visual Studio Code
@@ -87,7 +87,7 @@ sudo dnf install ghostscript
 
 ---
 
-## ✨ Syntax Highlighting
+## Syntax Highlighting
 
 ### Features
 - ✅ **Operator Keyword Highlighting**: All PostScript operators are highlighted
@@ -103,7 +103,7 @@ Syntax highlighting is automatically enabled when opening `.ps` or `.eps` files.
 
 ---
 
-## 📑 Document Outline
+## Document Outline
 
 ### Overview
 The extension provides a structured document outline view to help you navigate complex PostScript files quickly.
@@ -131,7 +131,7 @@ The extension provides a structured document outline view to help you navigate c
 
 ---
 
-## 📝 Code Snippets
+## Code Snippets
 
 ### Overview
 460+ PostScript snippets are included, generated from the operator tables and grouped into 23 operator categories
@@ -167,7 +167,7 @@ for  % Expands to:
 
 ---
 
-## 🔧 PostScript Compilation
+## PostScript Compilation
 
 ### Overview
 The extension provides a convenient way to compile PostScript files directly from the editor without needing to use the terminal.
@@ -203,7 +203,7 @@ The command is echoed into a terminal named **PostScript Compiler**, which is re
 
 ---
 
-## 📁 Project Configuration
+## Project Configuration
 
 ### Overview
 Create a `postscript.config.json` file in your project root to define custom build settings, dependencies, and per-file configurations.
@@ -269,7 +269,7 @@ The extension automatically detects changes to `postscript.config.json` and relo
 
 ---
 
-## 🐞 Debugging PostScript
+## Debugging PostScript
 
 ### Prerequisites
 ✅ **Ghostscript must be installed** and available on the system PATH.
@@ -337,7 +337,7 @@ If there is an error in the PostScript code, the debugger will throw an error an
 
 ---
 
-## ⌨️ Keyboard Shortcuts
+## Keyboard Shortcuts
 
 ### General Shortcuts
 | Action | Windows/Linux | macOS |
@@ -372,7 +372,7 @@ If there is an error in the PostScript code, the debugger will throw an error an
 
 ---
 
-## ⚙️ Extension Configuration
+## Extension Configuration
 
 ### Global Settings
 Open Settings (**Ctrl+,** / **Cmd+,**) and search for `postscript` to configure the extension.
@@ -419,7 +419,7 @@ The extension searches for Ghostscript in the following order:
 
 ---
 
-## ❓ FAQ
+## FAQ
 
 ### Q: Why doesn't the outline view show anything?
 > The outline view requires plain text PostScript files. EPS files with binary data or embedded images cannot be parsed. Syntax highlighting will still work correctly.
@@ -470,7 +470,7 @@ The extension searches for Ghostscript in the following order:
 
 ---
 
-## 🆘 Troubleshooting
+## Troubleshooting
 
 ### Debug fails to start
 
@@ -522,7 +522,7 @@ The extension searches for Ghostscript in the following order:
 
 ---
 
-## 📚 Additional Resources
+## Additional Resources
 
 - **Ghostscript Documentation**: [https://www.ghostscript.com/doc/current/](https://www.ghostscript.com/doc/current/)
 - **VSCode Debugging Guide**: [https://code.visualstudio.com/docs/editor/debugging](https://code.visualstudio.com/docs/editor/debugging)
