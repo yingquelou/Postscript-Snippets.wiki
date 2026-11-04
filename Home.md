@@ -1,48 +1,95 @@
-# PostScript VSCode Extension
+# PostScript Programming Language
 
-A powerful Visual Studio Code extension for PostScript development with Ghostscript integration.
+[![VS Code Marketplace](https://img.shields.io/visual-studio-marketplace/v/yingquelou.postscriptsnippets?label=VS%20Code%20Marketplace)](https://marketplace.visualstudio.com/items?itemName=yingquelou.postscriptsnippets)
+[![Open VSX](https://img.shields.io/open-vsx/v/yingquelou/postscriptsnippets?label=Open%20VSX)](https://open-vsx.org/extension/yingquelou/postscriptsnippets)
+[![License: LGPL-3.0](https://img.shields.io/badge/license-LGPL--3.0-blue)](https://github.com/yingquelou/Postscript-Snippets/blob/main/LICENSE)
+
+<img src="images/icon.png" width="88" align="right" alt="Extension icon">
+
+A Visual Studio Code extension for **PostScript** (Ghostscript): syntax highlighting, a language server with
+intelligent completion, 460+ operator snippets, and a debugger that runs PostScript files with Ghostscript.
+
+Works in **VS Code** as well as **VSCodium**, Eclipse Theia, Gitpod and other editors that use the Open VSX registry.
 
 ---
 
-## 🚀 Features
+## Installation
+
+**VS Code** — install from the [Marketplace](https://marketplace.visualstudio.com/items?itemName=yingquelou.postscriptsnippets), or from the command line:
+
+```bash
+code --install-extension yingquelou.postscriptsnippets
+```
+
+**VSCodium / Theia / Gitpod (Open VSX)** — install from [Open VSX](https://open-vsx.org/extension/yingquelou/postscriptsnippets), or from the command line:
+
+```bash
+codium --install-extension yingquelou.postscriptsnippets
+```
+
+Both registries receive the exact same VSIX. The extension is bundled with esbuild and ships all of its dependencies,
+so nothing extra is downloaded at install time.
+
+---
+
+## Requirements
+
+**Ghostscript** must be installed and available on `PATH`, or its full path specified in the settings.
+
+Automatic detection order:
+
+- **Windows**: `gswin64c` → `gswin32c` → `gs`
+- **macOS/Linux**: `gs`
+
+> Downloads and per-platform instructions: [Installation](Usage-Guide#installation) in the Usage Guide.
+
+---
+
+## Features
 
 | Feature | Description |
 |---------|-------------|
-| ✨ **Syntax Highlighting** | Full PostScript syntax highlighting for `.ps` and `.eps` files |
-| 📑 **Document Outline** | Built-in language server providing structured code navigation |
-| 📝 **Code Snippets** | Over 300+ standard operator snippets for rapid development |
-| 🐞 **Debugger** | Full Ghostscript debugger integration with breakpoints and stepping |
-| 🔧 **PostScript Compilation** | Compile PostScript files directly from the editor with a toolbar button |
-| 📁 **Project Configuration** | Define build settings, dependencies, and custom paths via `postscript.config.json` |
-| 🧠 **Intelligent Completion** | Enhanced code completion with smart sorting and subsequence matching |
-| 🔍 **Enhanced Detection** | Improved Ghostscript auto-detection with validation and fallback strategies |
-- ![Debug UI Preview](./images/panel.png)
-- ![Drawing Debug Preview](./images/draw.gif)
+| ✨ **Syntax Highlighting** | PostScript grammar for `.ps` and `.eps` files (`source.postscript` scope, aliases PostScript / GhostScript) |
+| 📑 **Document Outline** | Arrays, dictionaries, procedures, strings, names and numbers, from the built-in language server |
+| 📝 **Code Snippets** | 460+ snippets across 23 operator categories, plus error and custom entries |
+| 🐞 **Debugger** | Ghostscript integration with breakpoints, stepping and debug console output |
+| 🔧 **PostScript Compilation** | Compile from the editor title bar or the command palette into a dedicated terminal |
+| 📁 **Project Configuration** | `postscript.config.json` for per-file dependencies, build arguments and custom interpreter paths |
+| 🧠 **Intelligent Completion** | Enhanced sorting, subsequence matching and snippet integration |
+| 🔍 **Enhanced Detection** | Ghostscript auto-detection with validation and fallback strategies |
+
 ---
 
-## 📋 Quick Start
+## Quick Usage
 
-1. **Install the Extension** from VSCode Marketplace
-2. **Install Ghostscript** (required for debugging)
-3. **Open a PostScript file** (`.ps` or `.eps`)
-4. **Press F5** to start debugging
+1. Open a `.ps` or `.eps` file
+2. Use the **Outline** view for document structure
+3. Press **F5** to start debugging with Ghostscript
+4. Click the compile button in the editor title bar to compile
+5. Create `postscript.config.json` in your project root for custom build configuration
 
-> **Note**: Ghostscript must be installed and available on your system PATH.
+---
+
+## Preview
+
+![Debug UI Preview](images/panel.png)
+
+![Drawing Debug Preview](images/draw.gif)
 
 ---
 
 ## 📚 Documentation
 
-- [Usage Guide](Usage-Guide) - Complete user guide (English)
-- [使用指南](Usage-Guide-ZH) - 完整使用指南 (中文)
-- [Overview](README) - Project overview
-- [中文文档](README.zh-CN) - 项目概述 (中文)
+- [Usage Guide](Usage-Guide) — complete user guide (English)
+- [使用指南](Usage-Guide-ZH) — 完整使用指南（中文）
+- [Overview](README) — project overview
+- [中文文档](README.zh-CN) — 项目概述（中文）
 
----
+### Quick Links
 
-## 🔧 Quick Links
-
-- [Installation Guide](Usage-Guide#installation)
+- [Installation](Usage-Guide#installation)
+- [PostScript Compilation](Usage-Guide#postscript-compilation)
+- [Project Configuration](Usage-Guide#project-configuration)
 - [Debugging Tutorial](Usage-Guide#debugging-postscript)
 - [Keyboard Shortcuts](Usage-Guide#keyboard-shortcuts)
 - [FAQ](Usage-Guide#faq)

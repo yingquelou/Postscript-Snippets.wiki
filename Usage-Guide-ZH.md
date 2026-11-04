@@ -8,7 +8,7 @@
 - [系统要求](#系统要求)
 - [安装扩展](#安装扩展)
 - [语法高亮](#语法高亮)
-- [代码大纲](#代码大纲)
+- [代码大纲](#代码大纲文档符号)
 - [代码片段](#代码片段)
 - [PostScript 编译](#postscript-编译)
 - [项目配置](#项目配置)
@@ -36,12 +36,30 @@
 
 ## 🔧 安装扩展
 
-### VSCode 市场安装（推荐）
+### VS Code 市场安装（推荐）
 1. 打开 Visual Studio Code
 2. 打开扩展面板（**Ctrl+Shift+X** / **Cmd+Shift+X**）
 3. 搜索 `PostScript Programming Language`
 4. 点击 **安装**
-5. 提示时重新加载 VSCode
+5. 提示时重新加载 VS Code
+
+或使用命令行：
+
+```bash
+code --install-extension yingquelou.postscriptsnippets
+```
+
+### Open VSX 安装（VSCodium / Theia / Gitpod）
+两个注册表发布的是同一个 VSIX，功能完全一致。
+
+1. 打开扩展面板，搜索 `PostScript Programming Language`
+2. 从 [Open VSX](https://open-vsx.org/extension/yingquelou/postscriptsnippets) 安装
+
+或使用命令行：
+
+```bash
+codium --install-extension yingquelou.postscriptsnippets
+```
 
 ### 安装 Ghostscript
 
@@ -100,8 +118,6 @@ sudo dnf install ghostscript
 | 名称 | 🏷️ | 命名定义 | `/myVar` |
 | 数字 | 🔢 | 数值常量 | `42`, `3.14` |
 
-...
-
 ### 使用方法
 1. 打开 `PostScript` 文件
 2. 打开侧边栏的 **大纲** 面板（**Ctrl+Shift+O** / **Cmd+Shift+O**）
@@ -118,18 +134,20 @@ sudo dnf install ghostscript
 ## 📝 代码片段
 
 ### 概述
-包含超过 300+ PostScript 标准运算符代码片段，提升您的工作效率。
+包含 460+ 个 PostScript 代码片段，由运算符表生成并归入 23 个运算符类别，另有错误处理与自定义条目。
+片段通过语言服务器的补全列表提供，与运算符文档出现在同一个 `Ctrl+Space` 菜单中。
 
 ### 代码片段分类
 | 分类 | 说明 | 示例 |
 |------|------|------|
 | 🔢 堆栈操作 | 堆栈操作和算术运算 | `dup`, `exch`, `add`, `mul`,... |
-| 📚 字典操作 | 字典和数组操作 | `dict`, `begin`, `end`, `put`,... |
-| 📜 字符串处理 | 字符串操作 | `length`, `getinterval`, `search`,... |
+| 📚 字典／数组操作 | 字典、数组与紧缩数组操作 | `dict`, `begin`, `end`, `put`,... |
+| 📜 字符串处理 | 字符串操作与类型转换 | `length`, `getinterval`, `search`,... |
 | 🎮 流程控制 | 控制结构 | `if`, `ifelse`, `for`, `loop`,... |
-| 🖼️ 图形绘制 | 绘图和成像 | `moveto`, `lineto`, `stroke`, `fill` ,...|
-| 🔤 字体操作 | 字体操作 | `findfont`, `scalefont`, `setfont`,... |
-| ⚙️ 内存管理 | 虚拟内存管理 | `save`, `restore`,... |
+| 🖼️ 图形绘制 | 路径构造、绘制、表单与图案 | `moveto`, `lineto`, `stroke`, `fill` ,...|
+| 🔤 字体操作 | 字形与字体操作 | `findfont`, `scalefont`, `setfont`,... |
+| ⚙️ 内存与资源 | 虚拟内存与资源管理 | `save`, `restore`, `defineresource`,... |
+| 📄 文件与设备 | 文件读写、设备设置、解释器参数 | `file`, `setpagedevice`, `setuserparams`,... |
 | 🐛 调试处理 | 错误处理和调试 | `stop`, `quit`, `error`,...|
 
 ### 使用步骤
@@ -162,13 +180,25 @@ for  % 展开为:
 ### 通过命令面板编译
 1. 按 **Ctrl+Shift+P** 打开命令面板
 2. 输入 "Compile PostScript"
-3. 选择 "PostScript: Compile PostScript"
+3. 选择 "PostScript: Compile PostScript"（命令 ID：`postscriptsnippets.compilePostscript`）
 
 ### 工作原理
 - 使用您配置的或自动检测到的 Ghostscript 可执行文件
-- 如果不存在，会自动添加 `-dBATCH`（用于非交互模式）
+- 为非交互模式追加 `-dBATCH`（精确顺序见[参数顺序](#参数顺序)）
 - 通过项目配置支持额外的参数
-- 默认从工作区根目录运行
+- 默认从工作区根目录运行；若匹配的配置项定义了 `workingDirectory`，则从该目录运行
+
+### 参数顺序
+Ghostscript 接收操作数的顺序是固定的，最后一个文件始终是当前编译的目标文件：
+
+1. 匹配到的 `dependencies` 条目中的 `buildArgs`
+2. `-dBATCH`（仅当 `buildArgs` 中尚未出现 `-dBATCH` 时追加，比较时不区分大小写）
+3. `globalDependencies`（相对配置文件解析）
+4. `workspaceDependencies`
+5. 匹配到的 `dependencies` 条目中的 `inputs`
+6. 编辑器中当前打开的文件
+
+命令会被发送到一个名为 **PostScript Compiler** 的终端，后续编译复用同一个终端。
 
 ---
 
@@ -263,7 +293,7 @@ for  % 展开为:
 | `stopOnEntry` | boolean | false | 是否在入口点停止 |
 | `args` | array | [] | 传递给 `GhostScript` 解释器的额外参数 |
 
-注意:部分`GhostScript`解释器命令行参数会干扰扩展调试器的工作,请在需要调试时不要在`args`配置它们。例如:`-dDATCH`.
+注意:部分`GhostScript`解释器命令行参数会干扰扩展调试器的工作,请在需要调试时不要在`args`配置它们。例如:`-dBATCH`.
 
 ### 调试操作
 | 操作 | 快捷键 | 说明 |
@@ -334,7 +364,9 @@ for  % 展开为:
 | 操作 | Windows/Linux | macOS |
 |------|--------------|-------|
 | 触发自动补全 | Ctrl+Space | Ctrl+Space |
-| 格式化文档 | Shift+Alt+F | Shift+Option+F |
+| 打开运行和调试面板 | Ctrl+Shift+D | Cmd+Shift+D |
+
+> 扩展本身不提供文档格式化器，因此「格式化文档」仅在另行安装了 PostScript 格式化扩展时才有意义。
 
 ---
 
@@ -411,6 +443,14 @@ for  % 展开为:
 ### Q: 扩展支持远程开发吗？
 > 是的，扩展支持 VSCode 远程开发。确保在远程机器上安装了 Ghostscript。
 
+### Q: 可以在 VSCodium、Theia 或 Gitpod 中使用吗？
+> 可以。这些编辑器读取 Open VSX 注册表，同一个 VSIX 已发布在那里 —— 见[安装扩展](#安装扩展)。
+> 功能完全一致，仅更新渠道不同。
+
+### Q: 如何更新扩展？
+> 交给编辑器处理：**扩展**面板 → 该扩展 → **更新**。Open VSX 与 Marketplace 的检查是独立的，
+> 因此短时间内两个渠道显示的版本可能不同。
+
 ### Q: 如何使用编译功能？
 > 打开 PostScript 文件后，点击编辑器标题栏的运行图标，或使用命令面板中的"Compile PostScript"命令。
 
@@ -458,7 +498,7 @@ for  % 展开为:
 **解决方案**:
 1. **检查文件类型**: 文件必须是纯文本 PostScript（不是二进制 EPS）。
 2. **验证文件内容**: 确保文件包含有效的 PostScript 代码。
-3. **重启语言服务器**: 按 **Ctrl+Shift+P**，选择 **PostScript: Restart Language Server**。
+3. **重新加载窗口**: 按 **Ctrl+Shift+P**，选择 **开发人员: 重新加载窗口** —— 这会连同扩展宿主一起重启语言服务器。
 
 ### 代码片段不显示
 

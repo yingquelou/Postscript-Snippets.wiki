@@ -36,12 +36,30 @@ Complete user documentation for the PostScript VSCode extension.
 
 ## 🔧 Installation
 
-### VSCode Marketplace (Recommended)
+### VS Code Marketplace (Recommended)
 1. Open Visual Studio Code
 2. Open the Extensions panel (**Ctrl+Shift+X** / **Cmd+Shift+X**)
 3. Search for `PostScript Programming Language`
 4. Click **Install**
-5. Reload VSCode when prompted
+5. Reload VS Code when prompted
+
+Or from the command line:
+
+```bash
+code --install-extension yingquelou.postscriptsnippets
+```
+
+### Open VSX (VSCodium / Theia / Gitpod)
+Both registries receive the exact same VSIX, so the two builds are identical.
+
+1. Open the Extensions panel and search for `PostScript Programming Language`
+2. Install from [Open VSX](https://open-vsx.org/extension/yingquelou/postscriptsnippets)
+
+Or from the command line:
+
+```bash
+codium --install-extension yingquelou.postscriptsnippets
+```
 
 ### Installing Ghostscript
 
@@ -116,19 +134,22 @@ The extension provides a structured document outline view to help you navigate c
 ## 📝 Code Snippets
 
 ### Overview
-Over 300+ PostScript standard operator snippets are included to boost your productivity.
+460+ PostScript snippets are included, generated from the operator tables and grouped into 23 operator categories
+plus the error and custom entries. They are offered through the language server's completion list, so they appear
+under the same `Ctrl+Space` menu as the operator documentation.
 
 ### Snippet Categories
 | Category | Description | Examples |
 |----------|-------------|----------|
 | 🔢 Stack Operations | Stack manipulation and arithmetic | `dup`, `exch`, `add`, `mul`,... |
-| 📚 Dictionary Ops | Dictionary and array operations | `dict`, `begin`, `end`, `put`,... |
-| 📜 String Handling | String manipulation | `length`, `getinterval`, `search`,... |
+| 📚 Dictionary / Array Ops | Dictionary, array and packed array operations | `dict`, `begin`, `end`, `put`,... |
+| 📜 String Handling | String manipulation and conversion | `length`, `getinterval`, `search`,... |
 | 🎮 Flow Control | Control structures | `if`, `ifelse`, `for`, `loop`,... |
-| 🖼️ Graphics | Drawing and imaging | `moveto`, `lineto`, `stroke`, `fill`,... |
-| 🔤 Fonts | Font operations | `findfont`, `scalefont`, `setfont`,... |
-| ⚙️ Memory | Virtual memory management | `save`, `restore`,... |
-| 🐛 Debugging | Error handling and debugging | `stop`, `quit`, `error`,... |
+| 🖼️ Graphics | Path construction, painting, forms and patterns | `moveto`, `lineto`, `stroke`, `fill`,... |
+| 🔤 Fonts | Glyph and font operations | `findfont`, `scalefont`, `setfont`,... |
+| ⚙️ Memory & Resources | Virtual memory and resource management | `save`, `restore`, `defineresource`,... |
+| 📄 Files & Devices | File I/O, device setup, interpreter parameters | `file`, `setpagedevice`, `setuserparams`,... |
+| 🐛 Errors & Debugging | Error handling and debugging | `stop`, `quit`, `error`,... |
 
 ### Usage Steps
 1. Type an operator prefix in your PostScript file
@@ -160,13 +181,25 @@ The extension provides a convenient way to compile PostScript files directly fro
 ### Compile via Command Palette
 1. Press **Ctrl+Shift+P** to open the Command Palette
 2. Type "Compile PostScript"
-3. Select "PostScript: Compile PostScript"
+3. Select "PostScript: Compile PostScript" (`postscriptsnippets.compilePostscript`)
 
 ### How It Works
 - Uses your configured or automatically detected Ghostscript executable
-- Automatically adds `-dBATCH` if not present (for non-interactive mode)
+- Adds `-dBATCH` for non-interactive mode (see [Argument Order](#argument-order) for the exact sequence)
 - Supports additional arguments via project configuration
-- Runs from your workspace root by default
+- Runs from your workspace root by default, or from `workingDirectory` when the matching entry defines one
+
+### Argument Order
+Ghostscript receives its operands in a fixed sequence, so the last file is always the one being compiled:
+
+1. `buildArgs` from the matching `dependencies` entry
+2. `-dBATCH` (added unless `-dBATCH` already appears in `buildArgs`, compared case-insensitively)
+3. `globalDependencies` (resolved relative to the config file)
+4. `workspaceDependencies`
+5. `inputs` from the matching `dependencies` entry
+6. The file currently open in the editor
+
+The command is echoed into a terminal named **PostScript Compiler**, which is reused on subsequent runs.
 
 ---
 
@@ -332,7 +365,10 @@ If there is an error in the PostScript code, the debugger will throw an error an
 | Action | Windows/Linux | macOS |
 |--------|--------------|-------|
 | Trigger Autocomplete | Ctrl+Space | Ctrl+Space |
-| Format Document | Shift+Alt+F | Shift+Option+F |
+| Open Run and Debug Panel | Ctrl+Shift+D | Cmd+Shift+D |
+
+> The extension does not ship a document formatter, so **Format Document** is only meaningful if a separate
+> PostScript formatter extension is installed.
 
 ---
 
@@ -409,6 +445,14 @@ The extension searches for Ghostscript in the following order:
 ### Q: Does the extension support remote development?
 > Yes, the extension works with VSCode Remote Development. Ensure Ghostscript is installed on the remote machine.
 
+### Q: Can I use it in VSCodium, Theia or Gitpod?
+> Yes. Those editors read the Open VSX registry, and the same VSIX is published there — see [Installation](#installation).
+> The feature set is identical; only the update channel differs.
+
+### Q: How do I update the extension?
+> Let the editor handle it: **Extensions** panel → the extension → **Update**. Open VSX and the Marketplace are
+> polled independently, so the two channels may briefly show different versions.
+
 ### Q: How do I use the compilation feature?
 > After opening a PostScript file, click the run icon in the editor title bar, or use the "Compile PostScript" command from the command palette.
 
@@ -456,7 +500,7 @@ The extension searches for Ghostscript in the following order:
 **Solutions**:
 1. **Check File Type**: The file must be plain text PostScript (not binary EPS).
 2. **Verify File Content**: Ensure the file contains valid PostScript code.
-3. **Restart Language Server**: Press **Ctrl+Shift+P**, select **PostScript: Restart Language Server**.
+3. **Reload the Window**: Press **Ctrl+Shift+P**, select **Developer: Reload Window** — this restarts the language server along with the extension host.
 
 ### Code snippets not appearing
 
