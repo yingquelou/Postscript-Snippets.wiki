@@ -34,7 +34,7 @@ so nothing extra is downloaded at install time.
 
 ## Requirements
 
-**Ghostscript** must be installed and available on `PATH`, or its full path specified in the settings. It is used by the debugger, by `Validate with Ghostscript` and by `Generate Build Trace`.
+**Ghostscript** must be installed and available on `PATH`, or its full path specified in the settings. It is used by compilation, by the debugger, by `Validate with Ghostscript` and by `Generate Build Trace`.
 
 Automatic detection order:
 
