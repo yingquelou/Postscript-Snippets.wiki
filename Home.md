@@ -34,7 +34,7 @@ so nothing extra is downloaded at install time.
 
 ## Requirements
 
-**Ghostscript** must be installed and available on `PATH`, or its full path specified in the settings.
+**Ghostscript** must be installed and available on `PATH`, or its full path specified in the settings. It is used by the debugger, by `Validate with Ghostscript` and by `Generate Build Trace`.
 
 Automatic detection order:
 
@@ -50,7 +50,10 @@ Automatic detection order:
 | Feature | Description |
 |---------|-------------|
 | ✨ **Syntax Highlighting** | PostScript grammar for `.ps` and `.eps` files (`source.postscript` scope, aliases PostScript / GhostScript) |
-| 📑 **Document Outline** | Arrays, dictionaries, procedures, strings, names and numbers, from the built-in language server |
+| 📑 **Document Outline** | Arrays, dictionaries, procedures, strings, names and numbers, from the built-in language server; mark-consuming operators keep their operands as children |
+| 🔎 **Go to Definition** | Token-level index of `/name … def` pairs across the workspace; unsaved buffers are offered before the copy on disk |
+| ✅ **Ghostscript Validation** | Run the file — or its whole build unit — through the real interpreter; failures land on the line that produced them |
+| 🧭 **Build Trace** | Replay the configured build and record the real execution order in `.postscript/build-trace.json` |
 | 📝 **Code Snippets** | 460+ snippets across 23 operator categories, plus error and custom entries |
 | 🐞 **Debugger** | Ghostscript integration with breakpoints, stepping and debug console output |
 | 🔧 **PostScript Compilation** | Compile from the editor title bar or the command palette into a dedicated terminal |
@@ -67,6 +70,10 @@ Automatic detection order:
 3. Press **F5** to start debugging with Ghostscript
 4. Click the compile button in the editor title bar to compile
 5. Create `postscript.config.json` in your project root for custom build configuration
+6. Run `PostScript: Validate with Ghostscript` to check the file against the interpreter
+7. Run `PostScript: Generate Build Trace` to record the real execution order of the build
+
+If a project closes marks with an operator the defaults do not know about (Ghostscript's own `pdfwrite` sources use `error` and `.dicttomark`), list it in `postscript.parser.markConsumingOperators`.
 
 ---
 
@@ -89,6 +96,8 @@ Automatic detection order:
 
 - [Installation](Usage-Guide#installation)
 - [PostScript Compilation](Usage-Guide#postscript-compilation)
+- [Validating and Tracing a Build](Usage-Guide#validating-and-tracing-a-build)
+- [Go to Definition](Usage-Guide#go-to-definition-and-workspace-symbols)
 - [Project Configuration](Usage-Guide#project-configuration)
 - [Debugging Tutorial](Usage-Guide#debugging-postscript)
 - [Keyboard Shortcuts](Usage-Guide#keyboard-shortcuts)

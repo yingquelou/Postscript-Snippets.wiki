@@ -9,8 +9,10 @@ Complete user documentation for the PostScript VSCode extension.
 - [Installation](#installation)
 - [Syntax Highlighting](#syntax-highlighting)
 - [Document Outline](#document-outline)
+- [Go to Definition and Workspace Symbols](#go-to-definition-and-workspace-symbols)
 - [Code Snippets](#code-snippets)
 - [PostScript Compilation](#postscript-compilation)
+- [Validating and Tracing a Build](#validating-and-tracing-a-build)
 - [Project Configuration](#project-configuration)
 - [Debugging PostScript](#debugging-postscript)
 - [Keyboard Shortcuts](#keyboard-shortcuts)
@@ -108,6 +110,8 @@ Syntax highlighting is automatically enabled when opening `.ps` or `.eps` files.
 ### Overview
 The extension provides a structured document outline view to help you navigate complex PostScript files quickly.
 
+Mark-consuming operators (`cleartomark`, `pdfmark`) keep the operands collected since their mark as children of the operator, so the common pdfmark shape `[ /Title (x) /DOCINFO pdfmark` appears as a completed construct instead of an unclosed array. If a project closes marks with an operator the defaults do not know about, declare it in `postscript.parser.markConsumingOperators` (see [Extension Configuration](#extension-configuration)).
+
 ### Supported Symbols
 | Symbol Type | Icon | Description | Example |
 |-------------|------|-------------|---------|
@@ -128,6 +132,24 @@ The extension provides a structured document outline view to help you navigate c
 - **Ctrl+Shift+O**: Open outline panel
 - **Type to filter**: Search for symbols
 - **Enter**: Jump to selected symbol
+
+---
+
+## Go to Definition and Workspace Symbols
+
+### Overview
+The language server keeps a token-level index of every `/name … def` pair in the workspace, so a procedure called from one file can be traced to the file that defines it.
+
+### Usage
+1. Place the cursor on a name and press **F12** (or **Ctrl+Click** / **Cmd+Click**) to jump to its definition
+2. Press **Ctrl+T** / **Cmd+T** and type a name to search symbols across the workspace
+
+Definitions in an **unsaved buffer** are offered before the copy on disk, so a procedure you have just typed resolves without saving the file.
+
+### What the index does and does not follow
+- It matches the name written in a `def`, `bind def` or `load def` form
+- It does not execute the program: aliases created at runtime with `exec`, values moved through `put`, or definitions produced by `bind` are outside what a static index can see
+- When the static view and the interpreter disagree, `PostScript: Validate with Ghostscript` is the arbiter — it runs the real interpreter and reports what actually happened
 
 ---
 
@@ -200,6 +222,48 @@ Ghostscript receives its operands in a fixed sequence, so the last file is alway
 6. The file currently open in the editor
 
 The command is echoed into a terminal named **PostScript Compiler**, which is reused on subsequent runs.
+
+---
+
+## Validating and Tracing a Build
+
+### Overview
+Compilation tells you what command was run; these two commands tell you what the interpreter did with it. Both resolve the project configuration exactly like the compiler does, so they run the same build unit — the current file, or the whole `postscript.config.json` entry it belongs to.
+
+### Validate with Ghostscript
+Run **PostScript: Validate with Ghostscript** (`postscriptsnippets.validateWithGhostscript`) from the Command Palette.
+
+The run is classified rather than assumed, and the classification decides what you see:
+
+| Outcome | Reported as |
+|---------|-------------|
+| Clean run | No diagnostics |
+| Stopped by `quit` | Success, marked as intentionally truncated |
+| Structured error (`/undefined in foo`, `--stackunderflow--`) | A diagnostic on the line that produced it |
+| Human-readable error only | A diagnostic carrying the interpreter's message |
+| Failure with no attribution | Reported as unattributed rather than pinned to a guessed position |
+| Interpreter crash | Reported as a crash, distinct from a PostScript error |
+
+A leftover mark is reported separately from a clean stack — an unclosed `[` left on the stack at exit is a different problem from a stack that stayed balanced.
+
+Structural warnings from the language server are graded against this evidence: an unclosed-mark warning becomes a **hint** when the interpreter runs exactly this document version cleanly (`PS014`) or when the construct balances in the merged build stream (`PS012`), and stays a **warning** only when neither the static layer nor the interpreter can vouch for it (`PS009`). Parse errors are never downgraded (`PS001`).
+
+### Generate Build Trace
+Run **PostScript: Generate Build Trace** (`postscriptsnippets.generateBuildTrace`).
+
+The configured build is replayed with `run` shadowed at `userdict` level and the result is written to `.postscript/build-trace.json`. Because the trace is read from stderr, **the order of the entries is the real execution order**, including nested `run` calls — something a static dependency list cannot express.
+
+### Configuring around local conventions
+If a project closes marks with an operator the defaults do not know about, declare it. Ghostscript's own `pdfwrite` implementation (the 8335-line `ghostscript.ps` from the distribution) is the reference case: it closes marks with `error` and `.dicttomark`, so out of the box it produces 62 structural warnings. Two entries remove 57 of them:
+
+```jsonc
+// .vscode/settings.json
+"postscript.parser.markConsumingOperators": [
+  "cleartomark", "pdfmark", "error", ".dicttomark"
+]
+```
+
+Plain names only — `//error` hits the same entry, because an immediate name denotes the same operator. The five warnings that remain are shapes the static layer does not model on purpose, and the interpreter settles them through the grading above.
 
 ---
 
@@ -380,6 +444,16 @@ Open Settings (**Ctrl+,** / **Cmd+,**) and search for `postscript` to configure 
 | Setting | Type | Default | Description |
 |---------|------|---------|-------------|
 | `postscript.interpreter.executable` | string | Auto-detect | Ghostscript executable path |
+| `postscript.parser.markConsumingOperators` | string[] | `["cleartomark", "pdfmark"]` | Operators that pop the stack down to and including the nearest mark |
+| `postscript.parser.markSuspendingOperators` | string[] | `["clear"]` | Operators that drop pending marks without consuming them |
+
+### Mark Operator Tables
+- **Consuming** — the operator closes the nearest mark, so the content collected since that mark belongs to the operator instead of being reported as an unclosed array. Content is kept as children of the operator in the outline.
+- **Suspending** — the operator discards pending marks; earlier marks are no longer reported.
+
+Both tables accept plain names and immediate names (`//name` hits the same entry). The defaults hold only operators whose meaning is closing a mark. An operator bound to a procedure of your own, such as `/dupclose { ] ] } def`, is decided at run time — how many marks it closes depends on the body it points to — so it is declared rather than guessed, and `Validate with Ghostscript` settles whatever the declaration does not cover.
+
+Both settings are workspace-level (`window` scope): per-folder overrides in a multi-root workspace are not read.
 
 ### Ghostscript Detection Priority
 The extension searches for Ghostscript in the following order:
@@ -467,6 +541,12 @@ The extension searches for Ghostscript in the following order:
 
 ### Q: Can I configure different build settings for different files?
 > Yes! Configure custom settings per file pattern or exact file path in the `dependencies` array.
+
+### Q: Why is my pdfmark sequence reported as an unclosed array?
+> The mark it opens is closed by `pdfmark`, which is already a default consumer. If your project closes marks with an operator of its own, add that name to `postscript.parser.markConsumingOperators` — for example `error` or `.dicttomark`, the two Ghostscript's own pdfwrite sources use. If the run is in fact clean, the warning is downgraded to a hint rather than shown as an error.
+
+### Q: Where does the build trace go?
+> To `.postscript/build-trace.json` in the workspace. The entries follow stderr order, which is the real execution order, nested `run` calls included.
 
 ---
 

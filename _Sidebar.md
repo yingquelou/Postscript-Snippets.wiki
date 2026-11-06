@@ -12,8 +12,10 @@
 **Features**
 - [Syntax Highlighting](Usage-Guide#syntax-highlighting)
 - [Document Outline](Usage-Guide#document-outline)
+- [Go to Definition](Usage-Guide#go-to-definition-and-workspace-symbols)
 - [Code Snippets](Usage-Guide#code-snippets)
 - [PostScript Compilation](Usage-Guide#postscript-compilation)
+- [Validation & Build Trace](Usage-Guide#validating-and-tracing-a-build)
 - [Project Configuration](Usage-Guide#project-configuration)
 - [Debugging](Usage-Guide#debugging-postscript)
 

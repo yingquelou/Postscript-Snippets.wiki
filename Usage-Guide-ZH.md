@@ -9,8 +9,10 @@
 - [安装扩展](#安装扩展)
 - [语法高亮](#语法高亮)
 - [代码大纲](#代码大纲文档符号)
+- [跳转到定义与工作区符号](#跳转到定义与工作区符号)
 - [代码片段](#代码片段)
 - [PostScript 编译](#postscript-编译)
+- [校验与构建追踪](#校验与构建追踪)
 - [项目配置](#项目配置)
 - [调试运行 PostScript](#调试运行-postscript)
 - [快捷键列表](#快捷键列表)
@@ -108,6 +110,8 @@ sudo dnf install ghostscript
 ### 概述
 扩展提供结构化的文档大纲视图，帮助您快速导航复杂的 `PostScript` 文件。
 
+会消费 mark 的算子（`cleartomark`、`pdfmark`）将从 mark 起收集的操作数保留为算子的子节点，因此常见的 pdfmark 写法 `[ /Title (x) /DOCINFO pdfmark` 会显示为完整的结构，而不是未闭合数组。若项目使用默认表不认识的算子闭合 mark，在 `postscript.parser.markConsumingOperators` 中声明即可（见[扩展配置](#扩展配置)）。
+
 ### 支持的符号类型
 | 符号类型 | 图标 | 说明 | 示例 |
 |---------|------|------|------|
@@ -128,6 +132,24 @@ sudo dnf install ghostscript
 - **Ctrl+Shift+O**: 打开大纲面板
 - **输入搜索**: 过滤符号
 - **Enter**: 跳转到选中的符号
+
+---
+
+## 跳转到定义与工作区符号
+
+### 概述
+语言服务器维护一份工作区内所有 `/name … def` 对的词元级索引，因此从一个文件中调用的过程可以追溯到定义它的文件。
+
+### 使用方法
+1. 光标置于名称上，按 **F12**（或 **Ctrl+点击** / **Cmd+点击**）跳转到定义
+2. 按 **Ctrl+T** / **Cmd+T** 输入名称，跨工作区搜索符号
+
+**未保存的缓冲区**中的定义会优先于磁盘上的副本列出，因此刚写完的过程无需保存即可被解析。
+
+### 索引跟踪什么、不跟踪什么
+- 匹配以 `def`、`bind def` 或 `load def` 形式写出的名称
+- 不执行程序：运行期通过 `exec` 建立的别名、经 `put` 移动的值、由 `bind` 生成的定义，都属于静态索引看不到的部分
+- 当静态视图与解释器不一致时，以 `PostScript: Validate with Ghostscript` 为准——它运行真实解释器并报告实际发生的结果
 
 ---
 
@@ -199,6 +221,48 @@ Ghostscript 接收操作数的顺序是固定的，最后一个文件始终是�
 6. 编辑器中当前打开的文件
 
 命令会被发送到一个名为 **PostScript Compiler** 的终端，后续编译复用同一个终端。
+
+---
+
+## 校验与构建追踪
+
+### 概述
+编译告诉你执行了哪条命令，这两个命令告诉你解释器实际做了什么。两者的项目配置解析方式与编译器完全一致，因此运行的是同一个构建单元——当前文件，或它所属的 `postscript.config.json` 条目。
+
+### 用 Ghostscript 校验
+从命令面板运行 **PostScript: Validate with Ghostscript**（`postscriptsnippets.validateWithGhostscript`）。
+
+每次运行会先被分类，分类结果决定你看到什么：
+
+| 运行结果 | 报告方式 |
+|---------|---------|
+| 干净运行 | 无诊断 |
+| 被 `quit` 提前结束 | 视为成功，并标注为有意截断 |
+| 结构化错误（`/undefined in foo`、`--stackunderflow--`） | 在产生错误的那一行给出诊断 |
+| 仅有人类可读的错误信息 | 携带解释器消息的诊断 |
+| 失败但无法归因 | 如实报告为无法归因，而不是钉到一个猜测的位置 |
+| 解释器崩溃 | 报告为崩溃，与 PostScript 错误区分 |
+
+栈上残留的 mark 与干净的栈分开报告——退出时留下的未闭合 `[` 和保持平衡的栈是两回事。
+
+语言服务器的结构警告会依据这些证据分级：当解释器对**当前这份文档版本**干净运行时，未闭合 mark 的警告降为**提示**（`PS014`）；当该结构在合并后的构建流中平衡时降为**提示**（`PS012`）；只有静态层与解释器都无法背书时才是**警告**（`PS009`）。解析错误永不降级（`PS001`）。
+
+### 生成构建追踪
+运行 **PostScript: Generate Build Trace**（`postscriptsnippets.generateBuildTrace`）。
+
+扩展会在 `userdict` 层遮蔽 `run` 并重放配置的构建，结果写入 `.postscript/build-trace.json`。追踪信息来自 stderr，因此**条目顺序就是真实执行顺序**，包括嵌套的 `run` 调用——这是静态依赖列表无法表达的。
+
+### 按本地约定配置
+若项目使用默认表不认识的算子闭合 mark，显式声明它。Ghostscript 自带的 pdfwrite 实现（发行版中 8335 行的 `ghostscript.ps`）是典型例子：它用 `error` 与 `.dicttomark` 闭合 mark，开箱即产生 62 条结构警告。加上两条即可消除其中 57 条：
+
+```jsonc
+// .vscode/settings.json
+"postscript.parser.markConsumingOperators": [
+  "cleartomark", "pdfmark", "error", ".dicttomark"
+]
+```
+
+只写裸名即可——`//error` 会命中同一条目，因为立即名与裸名是同一个算子。剩余 5 条警告是静态层有意不建模的形状，由上面的分级机制交给解释器裁决。
 
 ---
 
@@ -378,6 +442,16 @@ Ghostscript 接收操作数的顺序是固定的，最后一个文件始终是�
 | 设置项 | 类型 | 默认值 | 说明 |
 |--------|------|---------|------|
 | `postscript.interpreter.executable` | string | 自动检测 | Ghostscript 可执行文件路径 |
+| `postscript.parser.markConsumingOperators` | string[] | `["cleartomark", "pdfmark"]` | 把栈弹到并包含最近一个 mark 的算子 |
+| `postscript.parser.markSuspendingOperators` | string[] | `["clear"]` | 丢弃待处理 mark 而不消费它们的算子 |
+
+### Mark 算子表
+- **消费型**——算子闭合最近的 mark，从该 mark 起收集的内容归属于算子，不再报为未闭合数组；大纲中这些内容作为算子的子节点保留。
+- **挂起型**——算子丢弃待处理的 mark，之前的 mark 不再被报告。
+
+两张表都同时接受裸名与立即名（`//name` 命中同一条目）。默认表只收录语义上就是"闭合 mark"的算子。绑定到自定义过程的算子，例如 `/dupclose { ] ] } def`，闭合几个 mark 取决于运行期它指向的过程体，因此靠声明而非猜测，声明覆盖不到的部分交给 `Validate with Ghostscript` 裁决。
+
+两个设置均为工作区级（`window` 作用域）：多根工作区中各文件夹的覆盖设置不会被读取。
 
 ### Ghostscript 检测优先级
 扩展按以下顺序搜索 Ghostscript：
@@ -465,6 +539,12 @@ Ghostscript 接收操作数的顺序是固定的，最后一个文件始终是�
 
 ### Q: 可以为不同的文件配置不同的构建设置吗？
 > 可以！在 `dependencies` 数组中为每个文件模式或确切文件路径配置自定义设置。
+
+### Q: 为什么 pdfmark 序列被报为未闭合数组？
+> 它开启的 mark 由 `pdfmark` 闭合，而 `pdfmark` 已在默认消费表中。若项目用自定义算子闭合 mark，把该名称加入 `postscript.parser.markConsumingOperators`——例如 Ghostscript 自带 pdfwrite 使用的 `error` 与 `.dicttomark`。若实际运行是干净的，该警告会降级为提示而不会显示为错误。
+
+### Q: 构建追踪文件写到哪里？
+> 工作区内的 `.postscript/build-trace.json`。条目按 stderr 顺序排列，即真实执行顺序，包含嵌套的 `run` 调用。
 
 ---
 
